@@ -4,9 +4,6 @@ from Pessoa import Pessoa
 from Barco import Barco
 
 class Gerenciador:
-    e: Leito
-    d: Leito
-    b: Barco
     def __init__(this, e: Leito, d: Leito, b: Barco):
         this.e=e
         this.d=d
@@ -23,7 +20,7 @@ class Gerenciador:
             disponiveis = Counter(this.d.pessoas)
             necessarios = Counter([p for p in [p1, p2] if p is not None])
             res = not(necessarios - disponiveis)
-            if not res: print("Não há pessoas suficientes no leito para essa escolha")
+            #if not res: print("Não há pessoas suficientes no leito para essa escolha")
             return res
 
         # Mesma lógica para o leito esquerdo
@@ -31,7 +28,7 @@ class Gerenciador:
             disponiveis = Counter(this.e.pessoas)
             necessarios = Counter([p for p in [p1, p2] if p is not None])
             res = not(necessarios - disponiveis)
-            if not res: print("Não há pessoas suficientes no leito para essa escolha")
+            #if not res: print("Não há pessoas suficientes no leito para essa escolha")
             return res
 
     def __embarca(this, p1: Pessoa, p2: Pessoa):      
@@ -63,6 +60,8 @@ class Gerenciador:
                 this.b.assentos.pop() if this.b.assentos else None
                 this.b.assentos.pop() if this.b.assentos else None
 
+                return True
+
             else:
                 this.b.leito="dir"
 
@@ -71,25 +70,22 @@ class Gerenciador:
                 
                 this.b.assentos.pop() if this.b.assentos else None
                 this.b.assentos.pop() if this.b.assentos else None
+
+                return True
+        
+        else: return False
     
     def verificaMaioria(this):
         # Verifica leito direito
         cont = Counter(this.d.pessoas)
         if (cont[Pessoa.CAN] > cont[Pessoa.MIS]) and (cont[Pessoa.MIS] != 0):
-            print("Canibais são maioria no lado direito! Game Over!")
-            return True        
+            #print("Canibais são maioria no lado direito! Game Over!")
+            return True
 
         # Verifica leito esquerdo
         cont = Counter(this.e.pessoas)
         if (cont[Pessoa.CAN] > cont[Pessoa.MIS]) and (cont[Pessoa.MIS] != 0):
-            print("Canibais são maioria no lado esquerdo! Game Over!")
+            #print("Canibais são maioria no lado esquerdo! Game Over!")
             return True
 
         return False
-    
-    def status(this):
-        tradutor = {Pessoa.MIS: 'M', Pessoa.CAN: 'C'}
-
-        print(f"Leito atual: {this.b.leito}")
-        print(f"Pessoas no leito direito: {[tradutor[p] for p in this.d.pessoas]}")
-        print(f"Pessoas no leito esquerdo: {[tradutor[p] for p in this.e.pessoas]}")
